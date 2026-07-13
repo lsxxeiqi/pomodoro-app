@@ -1,0 +1,12 @@
+# Playwright tests
+tests/
+playwright-report/
+test-results/
+
+# Node modules (in case you install Playwright later)
+node_modules/
+package-lock.json
+
+# Web app packaging/build artifacts
+.bubblewrap/
+app-release-bundle.aab
