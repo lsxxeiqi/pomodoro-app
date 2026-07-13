@@ -32,6 +32,192 @@ body.light-theme {
     
     /* Timeline colors */
     --tl-line: #aaa;
+    --tl-tick-50: #777;
+    --tl-tick-10: #aaa;
+    --tl-tick-5: #ccc;
+    --tl-tick-1: #e0e0e0;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.container {
+    display: grid;
+    grid-auto-rows: auto;
+    row-gap: 10px;
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 15px 25px 15px;
+    background-color: var(--bg-container);
+    border: 1px solid var(--border-main);
+    box-shadow: 2px 2px 10px var(--shadow-color);
+    box-sizing: border-box;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.status {
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-sub);
+    padding-bottom: 4px;
+    color: var(--accent);
+}
+
+.indicator {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.timer {
+    font-size: 4rem;
+    font-weight: normal;
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: var(--text-main);
+    margin: 0 0 5px 0;
+}
+
+.progress-container {
+    width: 100%;
+    height: 40px;
+    position: relative;
+    background-color: transparent;
+    border: none;
+    box-sizing: border-box;
+    margin: 5px 0;
+}
+
+.progress-line {
+    display: block;
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    height: 14px;
+    background: 
+        linear-gradient(to left, var(--tl-tick-50) 0, var(--tl-tick-50) 1px, transparent 1px) right bottom / 100% 14px no-repeat,
+        linear-gradient(to right, var(--tl-tick-50) 0, var(--tl-tick-50) 1px, transparent 1px) left bottom / 100% 14px no-repeat,
+        linear-gradient(to right, transparent calc(50% - 1px), var(--tl-tick-50) calc(50% - 1px), var(--tl-tick-50) calc(50% + 1px), transparent calc(50% + 1px)) center bottom / 100% 12px no-repeat,
+        repeating-linear-gradient(to right, var(--tl-tick-10) 0, var(--tl-tick-10) 1px, transparent 1px, transparent 10%) left bottom / 100% 9px no-repeat,
+        repeating-linear-gradient(to right, var(--tl-tick-5) 0, var(--tl-tick-5) 1px, transparent 1px, transparent 5%) left bottom / 100% 6px no-repeat,
+        repeating-linear-gradient(to right, var(--tl-tick-1) 0, var(--tl-tick-1) 1px, transparent 1px, transparent 2.5%) left bottom / 100% 3px no-repeat,
+        linear-gradient(to bottom, var(--tl-line), var(--tl-line)) center bottom / 100% 1px no-repeat;
+}
+
+.progress-cursor {
+    width: 10px;
+    height: 25px;
+    background-color: transparent;
+    position: absolute;
+    bottom: 12px;
+    left: 0%;
+    transform: translateX(-50%);
+    transition: left 1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress-cursor {
+        transition: none;
+    }
+}
+
+.progress-cursor::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+    border-radius: 50%;
+}
+
+.progress-cursor::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 15px;
+    background-color: var(--accent);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-main);
+}
+
+.settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.settings-row input[type="number"] {
+    width: 50px;
+    background-color: var(--bg-button);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+    padding: 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    text-align: right;
+}
+
+.settings-row-buttons {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5px;
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    background-color: var(--bg-button);
+    color: var(--text-button);
+    border: 1px solid var(--border-main);
+    padding: 6px 0;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: var(--text-button-hover);
+    border-color: var(--accent);
 }
 
 button:disabled {
